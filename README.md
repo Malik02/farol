@@ -54,6 +54,19 @@ farol/
 | Cascata detectada de propósito | A fadiga de criativo derruba conversões, então o CPA em deriva também dispara na mesma campanha — dois sintomas reais, não duplicação. |
 | Agente honesto na página | Respostas pré-calculadas dos mesmos dados, sem backend; o LLM roda só localmente (`agent.py`), consultando a carteira via SQL somente leitura. |
 
+## Sistema visual (auditoria nimbuu-ui-ux)
+
+Sistema de decisões de UI aplicado sobre a identidade existente (guia MIT: `Haamiahphp/nimbuu-ui-ux`). Tokens em `web/css/farol.css`:
+
+| Grupo | Valores |
+|---|---|
+| Tipo | 12 / 13 / 14 / 16 / 18 / 28 / 32 px |
+| Espaço (8pt) | 8 / 16 / 24 / 32 / 48 / 80 px |
+| Raio | 8 / 12 / pílula |
+| Peso | 400 / 600 |
+
+Regras aplicadas: um CTA primário por tela (secundário é contorno); alvos de toque ≥44px; links no corpo do texto sublinhados; cor nunca é o único sinal; espaço dentro de um grupo menor que o espaço em volta (card 24, calha 32).
+
 ## Próximos passos
 
 - [x] Agente de IA que responde perguntas sobre a carteira (versão local + demo roteirizada)

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farol — observabilidade de campanhas</title>
+  <meta name="description" content="Painel de demonstração: observabilidade de campanhas com dados simulados e alertas explicáveis.">
+  <link rel="stylesheet" href="css/farol.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-brand">
+      <p class="wordmark">Farol</p>
+      <p class="tagline">observabilidade de campanhas</p>
+    </div>
+    <p class="demo-badge"><span class="status-dot" aria-hidden="true"></span>Demonstração com dados simulados</p>
+  </header>
+
+  <main class="shell">
+    <section class="filters" aria-label="Filtros">
+      <div class="filter-group" role="group" aria-label="Cliente">
+        <span class="filter-label">Cliente</span>
+        <div class="chips" id="clientes-filtro"></div>
+      </div>
+      <div class="filter-group" role="group" aria-label="Período">
+        <span class="filter-label">Período</span>
+        <div class="chips" id="periodo-filtro"></div>
+      </div>
+    </section>
+
+    <p class="sr-only" id="anuncio" aria-live="polite"></p>
+
+    <section class="kpis" id="kpis" aria-label="Indicadores do período"></section>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="card" aria-labelledby="titulo-agente">
+          <div class="card-head">
+            <h2 id="titulo-agente">Pergunte à carteira</h2>
+          </div>
+          <p class="caption">Respostas pré-calculadas dos dados, nos últimos 90 dias. A versão com LLM roda localmente: <code>make agent Q="..."</code>.</p>
+          <div class="chips" id="perguntas-agente"></div>
+          <div class="answer" id="resposta-agente" aria-live="polite">
+            <p class="answer-empty">Escolha uma pergunta para ver a resposta calculada dos dados.</p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-investimento">
+          <div class="card-head">
+            <h2 id="titulo-investimento">Investimento diário</h2>
+            <button class="table-toggle" type="button" data-table="tabela-investimento" aria-controls="tabela-investimento" aria-expanded="false">Ver tabela</button>
+          </div>
+          <div class="chart" id="chart-investimento"></div>
+          <div class="table-view" id="tabela-investimento" hidden></div>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-cpa">
+          <div class="card-head">
+            <h2 id="titulo-cpa">CPA diário</h2>
+            <button class="table-toggle" type="button" data-table="tabela-cpa" aria-controls="tabela-cpa" aria-expanded="false">Ver tabela</button>
+          </div>
+          <div class="chart" id="chart-cpa"></div>
+          <p class="caption">Pontos marcados indicam início de alerta. Dias sem conversão aparecem sem linha.</p>
+          <div class="table-view" id="tabela-cpa" hidden></div>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-clientes">
+          <div class="card-head"><h2 id="titulo-clientes">Carteira por cliente</h2></div>
+          <div class="table-scroll" id="clientes-tabela"></div>
+        </section>
+      </div>
+
+      <aside class="side-col">
+        <section class="card" aria-labelledby="titulo-plataformas">
+          <div class="card-head"><h2 id="titulo-plataformas">Gasto por plataforma</h2></div>
+          <div id="plataformas"></div>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-alertas">
+          <div class="card-head">
+            <h2 id="titulo-alertas">Alertas</h2>
+            <span class="count" id="alerta-contagem"></span>
+          </div>
+          <p class="caption">O que o Farol encontrou no período selecionado.</p>
+          <ul class="alerts" id="alertas"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p><strong>Dados 100% simulados</strong> — carteira fictícia de três clientes, com quatro incidentes plantados de propósito. Nenhum dado real de cliente é usado.</p>
+    <p>Projeto de demonstração por Abdul Malik · <a href="index.html">página do case</a></p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Ative o JavaScript para ver o painel — ele é montado a partir de <code>data/demo.json</code>.</p>
+  </noscript>
+  <script type="module" src="js/main.js"></script>
+<script>
+setTimeout(() => {
+  const w = innerWidth;
+  const bad = [...document.querySelectorAll('*')]
+    .map((el) => ({ el, r: el.getBoundingClientRect() }))
+    .filter(({ r }) => r.right > w + 1)
+    .slice(0, 10)
+    .map(({ el, r }) => (el.tagName + '.' + String(el.className.baseVal ?? el.className ?? '')).slice(0, 36) + ' right=' + Math.round(r.right));
+  const pre = document.createElement('pre');
+  pre.textContent = 'innerWidth=' + w + ' scrollWidth=' + document.documentElement.scrollWidth + '\n' + bad.join('\n');
+  pre.style.cssText = 'position:fixed;top:0;left:0;z-index:9999;background:#000;color:#0f0;font-size:11px;padding:4px;margin:0;white-space:pre-wrap;width:100%';
+  document.body.append(pre);
+}, 1200);
+</script>
+</body>
+</html>
