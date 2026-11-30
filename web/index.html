@@ -34,6 +34,17 @@
 
     <div class="layout">
       <div class="main-col">
+        <section class="card" aria-labelledby="titulo-agente">
+          <div class="card-head">
+            <h2 id="titulo-agente">Pergunte à carteira</h2>
+          </div>
+          <p class="caption">Respostas pré-calculadas dos dados, nos últimos 90 dias. A versão com LLM roda localmente: <code>make agent Q="..."</code>.</p>
+          <div class="chips" id="perguntas-agente"></div>
+          <div class="answer" id="resposta-agente" aria-live="polite">
+            <p class="answer-empty">Escolha uma pergunta para ver a resposta calculada dos dados.</p>
+          </div>
+        </section>
+
         <section class="card" aria-labelledby="titulo-investimento">
           <div class="card-head">
             <h2 id="titulo-investimento">Investimento diário</h2>

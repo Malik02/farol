@@ -8,6 +8,7 @@
 
 - **Observabilidade:** pipeline que unifica gasto, impressões, cliques, conversões e receita por campanha.
 - **Detecção explicável:** quatro regras estatísticas simples (sem caixa-preta) que geram alertas com janela, evidência e o que verificar.
+- **Agente:** perguntas em linguagem natural sobre a carteira — respostas pré-calculadas na página e versão local com LLM consultando os dados via SQL somente leitura.
 - **Produto:** painel estático (sem build) que consome um JSON gerado pelo pipeline.
 
 ## Como rodar
@@ -17,6 +18,7 @@ make setup   # cria .venv e instala dependências
 make data    # gera a carteira simulada e escreve web/data/demo.json
 make serve   # abre o painel em http://localhost:8040
 make check   # lint (ruff + mypy) e testes (pytest)
+make agent Q="por que o CPA da Aurora subiu?"   # agente local; requer credencial da Anthropic
 ```
 
 ## Estrutura
@@ -27,6 +29,8 @@ farol/
 │   ├── config.py     # carteira fictícia e incidentes plantados
 │   ├── generator.py  # gerador determinístico (seed)
 │   ├── detectors.py  # regras de anomalia
+│   ├── respostas.py  # respostas pré-calculadas do agente (página)
+│   ├── agent.py      # agente local com LLM + SQL somente leitura
 │   └── export.py     # contrato JSON do painel
 ├── tests/            # pytest: determinismo, incidentes, contrato
 └── web/              # painel estático (HTML/CSS/JS puro)
@@ -41,10 +45,11 @@ farol/
 | JSON único como contrato | O painel estático funciona sem backend; fácil de versionar e publicar. |
 | Janela do alerta = janela de detecção | A regra confirma quando o desvio se sustenta; a janela mostra quando ela disparou, não a duração inteira do incidente. |
 | Cascata detectada de propósito | A fadiga de criativo derruba conversões, então o CPA em deriva também dispara na mesma campanha — dois sintomas reais, não duplicação. |
+| Agente honesto na página | Respostas pré-calculadas dos mesmos dados, sem backend; o LLM roda só localmente (`agent.py`), consultando a carteira via SQL somente leitura. |
 
 ## Próximos passos
 
-- [ ] Agente de IA que responde perguntas sobre a carteira (versão local + demo roteirizada)
+- [x] Agente de IA que responde perguntas sobre a carteira (versão local + demo roteirizada)
 - [ ] Aba de incrementalidade (teste geo/holdout)
 - [ ] Análise de criativo por peça
 - [ ] Página de case para agências

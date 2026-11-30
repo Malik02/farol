@@ -7,6 +7,7 @@ import pandas as pd
 
 from farol import config
 from farol.detectors import Alerta
+from farol.respostas import perguntas_demo
 
 AVISO = "Dados 100% simulados para demonstração. Nenhum dado real de cliente."
 
@@ -55,6 +56,7 @@ def construir(df: pd.DataFrame, alertas: list[Alerta], seed: int) -> dict[str, o
         },
         "series": series,
         "alerts": [_alerta_dict(a) for a in alertas],
+        "questions": perguntas_demo(df, alertas),
     }
 
 

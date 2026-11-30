@@ -1,13 +1,16 @@
 PY := .venv/bin/python
 
-.PHONY: setup data test lint check serve
+.PHONY: setup data agent test lint check serve
 
 setup:
 	python3 -m venv .venv
-	.venv/bin/pip install -e ".[dev]"
+	.venv/bin/pip install -e ".[dev,agent]"
 
 data:
 	$(PY) -m farol build
+
+agent:
+	$(PY) -m farol agent "$(Q)"
 
 test:
 	$(PY) -m pytest

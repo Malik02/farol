@@ -528,6 +528,43 @@ td.num {
   flex: none;
 }
 
+/* ----- Agente ----- */
+
+.answer {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.answer-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.answer-question {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.answer-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  background: var(--wash);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
 /* ----- Estados e rodapé ----- */
 
 .erro {

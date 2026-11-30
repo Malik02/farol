@@ -11,7 +11,8 @@ def test_contrato_do_json() -> None:
     alertas = detectar(df)
     payload = construir(df, alertas, seed=7)
 
-    assert set(payload) == {"meta", "series", "alerts"}
+    assert set(payload) == {"meta", "series", "alerts", "questions"}
+    assert len(payload["questions"]) == 4  # type: ignore[arg-type]
     assert str(payload["meta"]["disclaimer"]).startswith("Dados 100% simulados")  # type: ignore[index]
     plataformas = sum(len(cliente.plataformas) for cliente in config.CLIENTES)
     assert len(payload["series"]) == plataformas * config.PERIODO_DIAS  # type: ignore[arg-type]

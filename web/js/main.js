@@ -44,6 +44,8 @@ const els = {
   plataformas: document.getElementById("plataformas"),
   alertas: document.getElementById("alertas"),
   alertaContagem: document.getElementById("alerta-contagem"),
+  perguntasAgente: document.getElementById("perguntas-agente"),
+  respostaAgente: document.getElementById("resposta-agente"),
 };
 
 let dados = null;
@@ -60,6 +62,7 @@ async function iniciar() {
     return;
   }
   montarFiltros();
+  montarPerguntas();
   ligarTabelas();
   renderizar();
 }
@@ -107,6 +110,34 @@ function chip(rotulo, aoClicar) {
   botao.textContent = rotulo;
   botao.addEventListener("click", aoClicar);
   return botao;
+}
+
+function montarPerguntas() {
+  const perguntas = dados.questions ?? [];
+  els.perguntasAgente.replaceChildren(
+    ...perguntas.map((pergunta) => {
+      const botao = chip(pergunta.pergunta, () => mostrarResposta(pergunta));
+      botao.dataset.pergunta = pergunta.id;
+      return botao;
+    }),
+  );
+  // Abre a resposta mais curta: o visitante vê o agente funcionando sem clicar.
+  const inicial = perguntas.find((p) => p.id === "gasto") ?? perguntas[0];
+  if (inicial) mostrarResposta(inicial);
+}
+
+function mostrarResposta(pergunta) {
+  for (const botao of els.perguntasAgente.querySelectorAll(".chip")) {
+    botao.setAttribute("aria-pressed", String(botao.dataset.pergunta === pergunta.id));
+  }
+  const titulo = document.createElement("p");
+  titulo.className = "answer-question";
+  titulo.textContent = pergunta.pergunta;
+  const texto = document.createElement("p");
+  texto.className = "answer-text";
+  texto.textContent = pergunta.resposta;
+  els.respostaAgente.replaceChildren(titulo, texto);
+  els.anuncio.textContent = `Resposta calculada: ${pergunta.pergunta}`;
 }
 
 function ligarTabelas() {
