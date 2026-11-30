@@ -22,6 +22,12 @@ const fmtMoeda2 = new Intl.NumberFormat("pt-BR", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+const fmtMoedaCompacta = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  notation: "compact",
+  maximumFractionDigits: 2,
+});
 const fmtNumero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
 const fmtCompacto = new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 });
 const fmtData = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" });
@@ -221,7 +227,7 @@ function renderizarKpis(atual, anterior, alertas) {
   const altas = alertas.filter((a) => a.severity === "alta").length;
 
   const tiles = [
-    tile("Investimento", fmtMoeda.format(atual.spend), delta(atual.spend, anterior?.spend, null)),
+    tile("Investimento", fmtMoedaKpi(atual.spend), delta(atual.spend, anterior?.spend, null)),
     tile(
       "Conversões",
       fmtNumero.format(Math.round(atual.conversions)),
@@ -232,13 +238,18 @@ function renderizarKpis(atual, anterior, alertas) {
       cpaAtual === null ? "—" : fmtMoeda.format(cpaAtual),
       delta(cpaAtual, cpaAnterior, "menor"),
     ),
-    tile("Receita", fmtMoeda.format(atual.revenue), delta(atual.revenue, anterior?.revenue, "maior")),
+    tile("Receita", fmtMoedaKpi(atual.revenue), delta(atual.revenue, anterior?.revenue, "maior")),
     tile("Alertas", String(alertas.length), {
       texto: altas ? `${altas} de severidade alta` : "nenhum de severidade alta",
       classe: "",
     }),
   ];
   els.kpis.replaceChildren(...tiles);
+}
+
+// Acima de um milhão o valor compacto evita estourar o tile no celular.
+function fmtMoedaKpi(valor) {
+  return Math.abs(valor) >= 1_000_000 ? fmtMoedaCompacta.format(valor) : fmtMoeda.format(valor);
 }
 
 function delta(atual, anterior, sentido) {

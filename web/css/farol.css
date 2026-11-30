@@ -322,6 +322,7 @@ strong {
 
 .chart svg {
   display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
 }
@@ -650,7 +651,7 @@ code {
 
 @media (max-width: 1020px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
