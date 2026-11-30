@@ -260,6 +260,33 @@
   color: var(--ink-2);
 }
 
+.faq {
+  margin: 0;
+}
+
+.faq > div {
+  padding: var(--space-s) 0;
+  border-top: 1px solid var(--line);
+}
+
+.faq > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq dt {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--ink);
+}
+
+.faq dd {
+  margin: var(--space-xs) 0 0;
+  max-width: 68ch;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
 .close {
   padding: var(--space-2xl) 0 var(--space-xs);
 }
