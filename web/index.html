@@ -3,99 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Farol — observabilidade de campanhas</title>
-  <meta name="description" content="Painel de demonstração: observabilidade de campanhas com dados simulados e alertas explicáveis.">
+  <title>Farol — observabilidade de campanhas | Abdul Malik</title>
+  <meta name="description" content="Case de observabilidade de campanhas: um painel que avisa quando o tracking quebra, o gasto dispara, o CPA sobe ou o criativo satura. Demonstração com dados simulados.">
   <link rel="stylesheet" href="css/farol.css">
+  <link rel="stylesheet" href="css/caso.css">
 </head>
-<body>
+<body class="case">
   <header class="top">
     <div class="top-brand">
-      <p class="wordmark">Farol</p>
-      <p class="tagline">observabilidade de campanhas</p>
+      <p class="wordmark">Abdul Malik</p>
+      <p class="tagline">dados e IA para agências</p>
     </div>
-    <p class="demo-badge"><span class="status-dot" aria-hidden="true"></span>Demonstração com dados simulados</p>
+    <p class="demo-badge"><span class="status-dot" aria-hidden="true"></span>Case · dados 100% simulados</p>
   </header>
 
-  <main class="shell">
-    <section class="filters" aria-label="Filtros">
-      <div class="filter-group" role="group" aria-label="Cliente">
-        <span class="filter-label">Cliente</span>
-        <div class="chips" id="clientes-filtro"></div>
+  <main class="case-shell">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Antes do cliente reclamar.</h1>
+        <p class="lead">O Farol é uma central de observabilidade de campanhas: vigia gasto, conversões e CPA da carteira e avisa quando o tracking quebra, o gasto dispara, o CPA sobe ou o criativo satura. Feito para agências que não têm um time de dados.</p>
+        <div class="cta-row">
+          <a class="button" href="painel.html">Abrir o painel ao vivo</a>
+          <a class="link-quiet" href="#como-funciona">Como funciona</a>
+        </div>
+        <p class="fine">Demonstração com uma carteira fictícia e quatro incidentes plantados de propósito. Nenhum dado real de cliente.</p>
       </div>
-      <div class="filter-group" role="group" aria-label="Período">
-        <span class="filter-label">Período</span>
-        <div class="chips" id="periodo-filtro"></div>
-      </div>
+
+      <aside class="hero-visual" aria-label="Exemplos de alertas gerados pelo Farol">
+        <article class="alert-demo">
+          <div class="alert-head">
+            <span class="sev sev-alta">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5 14 13H2L8 2.5Z"/><path d="M8 6.6v3"/><circle cx="8" cy="11.5" r=".6" fill="currentColor" stroke="none"/></svg>
+              Alta
+            </span>
+            <span class="alert-type">Tracking</span>
+          </div>
+          <p class="alert-title">Aquisição — Meta</p>
+          <p class="alert-sub">Aurora Beleza · Meta · 15 de set. – 17 de set.</p>
+          <p class="alert-msg">Conversões praticamente zeradas com gasto e impressões normais — verificar pixel, tag e eventos de conversão.</p>
+          <p class="alert-evidence">Conversões 0,0/dia vs 6,8/dia esperadas</p>
+        </article>
+
+        <article class="alert-demo">
+          <div class="alert-head">
+            <span class="sev sev-media">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.4"/><circle cx="8" cy="4.8" r=".6" fill="currentColor" stroke="none"/></svg>
+              Média
+            </span>
+            <span class="alert-type">Criativo</span>
+          </div>
+          <p class="alert-title">Criativos — TikTok</p>
+          <p class="alert-sub">Aurora Beleza · TikTok · 10 de nov. – 14 de nov.</p>
+          <p class="alert-msg">CTR caiu 32% em duas semanas com investimento estável — criativo saturando, avaliar substituição.</p>
+          <p class="alert-evidence">CTR 0,45% vs 0,67%</p>
+        </article>
+      </aside>
     </section>
 
-    <p class="sr-only" id="anuncio" aria-live="polite"></p>
+    <section class="case-section" id="o-que-pega">
+      <h2>O que ele pega no flagra</h2>
+      <ul class="guardas">
+        <li><strong>Tracking quebrado</strong>Conversões zeradas com gasto rodando. O aviso chega antes de o cliente perguntar por que vendeu menos.</li>
+        <li><strong>Gasto fora da curva</strong>Orçamento estourando ou lance errado, com o valor e a referência na mesma linha.</li>
+        <li><strong>CPA em deriva</strong>Custo por conversão subindo de forma sustentada, não o ruído de um dia ruim.</li>
+        <li><strong>Criativo saturado</strong>CTR caindo com investimento estável, antes de a frequência queimar a campanha.</li>
+      </ul>
+    </section>
 
-    <section class="kpis" id="kpis" aria-label="Indicadores do período"></section>
+    <section class="case-section" id="como-funciona">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li><div><strong>Os dados entram num contrato único.</strong> Gasto, impressões, cliques, conversões e receita por cliente, plataforma e campanha.</div></li>
+        <li><div><strong>Quatro regras explicáveis vigiam a carteira.</strong> Cada uma compara o dia com a referência recente e só alerta quando o desvio se sustenta, sem caixa-preta.</div></li>
+        <li><div><strong>Você pergunta em português.</strong> Um agente consulta a carteira por SQL somente leitura e responde citando os números; a página mostra respostas pré-calculadas dos mesmos dados.</div></li>
+      </ol>
+    </section>
 
-    <div class="layout">
-      <div class="main-col">
-        <section class="card" aria-labelledby="titulo-agente">
-          <div class="card-head">
-            <h2 id="titulo-agente">Pergunte à carteira</h2>
-          </div>
-          <p class="caption">Respostas pré-calculadas dos dados, nos últimos 90 dias. A versão com LLM roda localmente: <code>make agent Q="..."</code>.</p>
-          <div class="chips" id="perguntas-agente"></div>
-          <div class="answer" id="resposta-agente" aria-live="polite">
-            <p class="answer-empty">Escolha uma pergunta para ver a resposta calculada dos dados.</p>
-          </div>
-        </section>
+    <section class="case-section" id="noventa-dias">
+      <h2>Primeiros 90 dias na sua agência</h2>
+      <ol class="dias">
+        <li><span class="dia">30<small>dias</small></span><div><strong>Mapear.</strong> Fontes, acessos e dores do atendimento, da mídia e do planejamento. Um retrato de onde o dado trava hoje.</div></li>
+        <li><span class="dia">60<small>dias</small></span><div><strong>Enxergar.</strong> Painel da carteira no ar e relatório semanal automatizado. A agência passa a saber antes do cliente.</div></li>
+        <li><span class="dia">90<small>dias</small></span><div><strong>Prever.</strong> Primeiro modelo de previsão e um piloto de IA escolhido junto com o time.</div></li>
+      </ol>
+    </section>
 
-        <section class="card" aria-labelledby="titulo-investimento">
-          <div class="card-head">
-            <h2 id="titulo-investimento">Investimento diário</h2>
-            <button class="table-toggle" type="button" data-table="tabela-investimento" aria-controls="tabela-investimento" aria-expanded="false">Ver tabela</button>
-          </div>
-          <div class="chart" id="chart-investimento"></div>
-          <div class="table-view" id="tabela-investimento" hidden></div>
-        </section>
+    <section class="case-section" id="quem-fez">
+      <h2>Quem fez</h2>
+      <p class="sobre">Sou Abdul Malik, desenvolvedor e cientista de dados. Apliquei dados e IA no Nubank e na Azul Linhas Aéreas e atuo em quatro frentes (desenvolvimento web, implementação com IA, automação com IA e análise de dados aprofundada), usando a combinação que o problema pede.</p>
+      <p class="sobre">Trabalho de forma direta e consultiva: começo pelo problema de negócio, entrego em etapas curtas e deixo claro o que foi feito e por quê. Formação em Ciência de Dados e Inteligência Artificial, com experiência em times internacionais e inglês avançado.</p>
+    </section>
 
-        <section class="card" aria-labelledby="titulo-cpa">
-          <div class="card-head">
-            <h2 id="titulo-cpa">CPA diário</h2>
-            <button class="table-toggle" type="button" data-table="tabela-cpa" aria-controls="tabela-cpa" aria-expanded="false">Ver tabela</button>
-          </div>
-          <div class="chart" id="chart-cpa"></div>
-          <p class="caption">Pontos marcados indicam início de alerta. Dias sem conversão aparecem sem linha.</p>
-          <div class="table-view" id="tabela-cpa" hidden></div>
-        </section>
-
-        <section class="card" aria-labelledby="titulo-clientes">
-          <div class="card-head"><h2 id="titulo-clientes">Carteira por cliente</h2></div>
-          <div class="table-scroll" id="clientes-tabela"></div>
-        </section>
+    <section class="close" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Vamos conversar?</h2>
+      <p class="lead-close">Se a sua agência precisa enxergar a carteira antes do cliente reclamar, me chama.</p>
+      <div class="cta-row">
+        <a class="button" href="https://wa.me/5511985306216" rel="noopener" target="_blank">WhatsApp</a>
+        <a class="link-quiet" href="mailto:malikabdul02@outlook.com">malikabdul02@outlook.com</a>
       </div>
-
-      <aside class="side-col">
-        <section class="card" aria-labelledby="titulo-plataformas">
-          <div class="card-head"><h2 id="titulo-plataformas">Gasto por plataforma</h2></div>
-          <div id="plataformas"></div>
-        </section>
-
-        <section class="card" aria-labelledby="titulo-alertas">
-          <div class="card-head">
-            <h2 id="titulo-alertas">Alertas</h2>
-            <span class="count" id="alerta-contagem"></span>
-          </div>
-          <p class="caption">O que o Farol encontrou no período selecionado.</p>
-          <ul class="alerts" id="alertas"></ul>
-        </section>
-      </aside>
-    </div>
+    </section>
   </main>
 
   <footer class="foot">
     <p><strong>Dados 100% simulados</strong> — carteira fictícia de três clientes, com quatro incidentes plantados de propósito. Nenhum dado real de cliente é usado.</p>
-    <p>Projeto de demonstração por Abdul Malik.</p>
+    <p>Projeto de demonstração por Abdul Malik · <a href="painel.html">painel</a> · <a href="https://github.com/Malik02/farol">código no GitHub</a></p>
   </footer>
-
-  <noscript>
-    <p class="noscript">Ative o JavaScript para ver o painel — ele é montado a partir de <code>data/demo.json</code>.</p>
-  </noscript>
-  <script type="module" src="js/main.js"></script>
 </body>
 </html>

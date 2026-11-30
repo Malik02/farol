@@ -2,6 +2,8 @@
 
 > Projeto de demonstração: mostra, em um painel único, o que está acontecendo com uma carteira de campanhas — e avisa antes de o problema virar crise.
 
+**No ar:** https://malik02.github.io/farol/
+
 **Dados 100% simulados.** A carteira (3 clientes fictícios × 3 plataformas) é gerada por código, com incidentes plantados de propósito: quebra de tracking, estouro de gasto, CPA em deriva e fadiga de criativo. Nenhum dado real de cliente é usado.
 
 ## O que demonstra
@@ -16,7 +18,7 @@
 ```bash
 make setup   # cria .venv e instala dependências
 make data    # gera a carteira simulada e escreve web/data/demo.json
-make serve   # abre o painel em http://localhost:8040
+make serve   # case em http://localhost:8040 e painel em /painel.html
 make check   # lint (ruff + mypy) e testes (pytest)
 make agent Q="por que o CPA da Aurora subiu?"   # agente local; requer credencial da Anthropic
 ```
@@ -33,7 +35,12 @@ farol/
 │   ├── agent.py      # agente local com LLM + SQL somente leitura
 │   └── export.py     # contrato JSON do painel
 ├── tests/            # pytest: determinismo, incidentes, contrato
-└── web/              # painel estático (HTML/CSS/JS puro)
+└── web/              # site estático (HTML/CSS/JS puro)
+    ├── index.html    # página de case (raiz)
+    ├── painel.html   # painel de observabilidade
+    ├── css/          # identidade do site e estilos do case
+    ├── js/           # gráficos e painel
+    └── data/demo.json  # gerado por `make data`
 ```
 
 ## Decisões

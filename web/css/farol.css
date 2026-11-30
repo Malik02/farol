@@ -598,6 +598,11 @@ code {
   margin: 0 0 4px;
 }
 
+.foot a {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 1100px) {
   .kpis {
     grid-template-columns: repeat(3, minmax(0, 1fr));

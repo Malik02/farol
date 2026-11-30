@@ -8,6 +8,11 @@ Painel de demonstração (case) que mostra a agências de publicidade, de forma 
 - **Sucesso:** explorar filtros e alertas sem explicação prévia; reconhecer os incidentes plantados.
 - **Prova:** dados 100% simulados, incidentes plantados e detectores explicáveis neste repositório.
 
+## Superfícies
+
+- `index.html` (raiz): página de case, modo Persuade, para o dono de agência.
+- `painel.html`: painel de observabilidade, modo Operate.
+
 ## Identidade visual
 
 Herdada do sistema das propostas (`~/dev/propostas/assets/style.css`): fundo `#f7f5ef`, verdes da marca (`#3c6500`, `#006500`, `#569000`, `#009000`), turquesa `#009090`/`#007070` para ações, Helvetica Neue/Arial. Sem novo mundo visual.
